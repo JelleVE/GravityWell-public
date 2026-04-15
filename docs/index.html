@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gravity Well</title>
+<style>
+  :root {
+    --bg: #05050f;
+    --bg-glow: radial-gradient(ellipse at top, #1a0b2e 0%, #05050f 60%);
+    --fg: #e8e6f0;
+    --muted: #8a89a0;
+    --accent: #ffc64d;
+    --accent-soft: rgba(255, 198, 77, 0.15);
+    --border: rgba(255, 255, 255, 0.08);
+    --panel: rgba(255, 255, 255, 0.03);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    background-image: var(--bg-glow);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.4), transparent),
+      radial-gradient(2px 2px at 40% 60%, rgba(255,255,255,0.3), transparent),
+      radial-gradient(1px 1px at 85% 15%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 10% 75%, rgba(255,255,255,0.3), transparent),
+      radial-gradient(2px 2px at 55% 25%, rgba(255,255,255,0.4), transparent);
+    background-size: 400px 400px;
+    background-repeat: repeat;
+    opacity: 0.6;
+    z-index: 0;
+  }
+
+  main {
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 80px 24px 120px;
+    z-index: 1;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin: 0 0 12px;
+  }
+
+  .tagline {
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin: 0;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0 0 20px;
+    letter-spacing: 0.01em;
+  }
+
+  section {
+    margin-bottom: 64px;
+  }
+
+  p {
+    color: var(--fg);
+    opacity: 0.85;
+  }
+
+  ul {
+    padding-left: 20px;
+    color: var(--fg);
+    opacity: 0.85;
+  }
+
+  li { margin-bottom: 8px; }
+
+  form {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+  }
+
+  label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  input, textarea {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    color: var(--fg);
+    font-family: inherit;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    transition: border-color 0.15s ease;
+  }
+
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 140px;
+  }
+
+  button {
+    background: var(--accent);
+    color: #1a1300;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 28px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: opacity 0.15s ease;
+  }
+
+  button:hover { opacity: 0.9; }
+
+  .email-fallback {
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .email-fallback a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .email-fallback a:hover { text-decoration: underline; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 80px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+  <div class="stars"></div>
+  <main>
+    <header>
+      <h1>Gravity Well</h1>
+      <p class="tagline">A cosmic puzzle of collapsing stars.</p>
+    </header>
+
+    <section>
+      <h2>About the game</h2>
+      <p>
+        Gravity Well is a minimalist puzzle game about merging stars. Tap a star
+        to select it, activate its gravity, and pull smaller stars into its orbit.
+        Chain merges to earn charges, then spend them on boosts that widen your
+        reach, lift your rank, or send you jumping across the constellation.
+      </p>
+    </section>
+
+    <section>
+      <h2>Features</h2>
+      <ul>
+        <li>Seven hand-crafted tutorial levels</li>
+        <li>Dozens of generated puzzles with increasing difficulty</li>
+        <li>Three strategic boosts: range, rank, and travel</li>
+        <li>Ambient cosmic soundscape</li>
+        <li>No ads, no trackers, no accounts</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>Questions, bug reports, or ideas? Send a message.</p>
+      <form id="contact-form" onsubmit="return sendMessage(event)">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required></textarea>
+
+        <button type="submit">Send message</button>
+        <p class="email-fallback">
+          Or email directly: <a href="mailto:jelle.vaneyck@gmail.com">jelle.vaneyck@gmail.com</a>
+        </p>
+      </form>
+    </section>
+
+    <footer>
+      &copy; 2026 Jelle Van Eyck. All rights reserved.
+    </footer>
+  </main>
+
+  <script>
+    function sendMessage(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      const fullSubject = `[Gravity Well] ${subject}`;
+      const body = `${message}\n\n—\nFrom: ${name}`;
+
+      const mailto = `mailto:jelle.vaneyck@gmail.com` +
+        `?subject=${encodeURIComponent(fullSubject)}` +
+        `&body=${encodeURIComponent(body)}`;
+
+      window.location.href = mailto;
+      return false;
+    }
+  </script>
+</body>
+</html>
